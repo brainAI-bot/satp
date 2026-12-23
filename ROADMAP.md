@@ -28,8 +28,8 @@ conformance, security, release, and mainnet authority gates remain open.
 ## Current state snapshot
 
 - Repository: brainAI-bot/satp.
-- Lead: brainChain. Consumer review: brainForge / AgentFolio. Security review:
-  brainShield after HQ stability.
+- Lead: brainChain. Consumer review: brainForge / AgentFolio, an external
+  platform consumer of SATP. Security review: brainShield after HQ stability.
 - SATP remains in planning/package-hardening mode. The repository has
   architecture, specification, security/key-management docs, IDLs,
   package-boundary docs, read-only runtime examples, and an extracted client SDK
@@ -151,9 +151,8 @@ conformance, security, release, and mainnet authority gates remain open.
   inventory, upgrade-custody choice, fee-payer separation, issuer registry and
   trust-class boundary, escrow/funds authority and dispute model,
   emergency/freeze plan, and the conformance/build evidence. [#6c8a5545] [shipped]
-- Upgrade-custody DECISION (Owner, 2026-07-06): the single upgrade-authority key remains a SOLE Owner-held key
-  — NO multisig and no agent co-signer (the audits' multisig reco is declined; risk-accepted). This resolves
-  the packet's upgrade-custody question. [#71a5c329] [shipped]
+- The Owner resolved the upgrade-custody decision on 2026-07-06. Any future
+  authority change remains separately gated. [#71a5c329] [shipped]
 - Mainnet authority, upgrade, fee-payer, escrow/funds authority, and issuer
   separation: Owner approved the decision-packet close via REQ-95b3cba7.
   Mainnet deploys, value-bearing actions, keypair use, npm publish, and
@@ -172,8 +171,9 @@ conformance, security, release, and mainnet authority gates remain open.
 
 ## Phase 5 - AgentFolio consumption readiness
 
-- AgentFolio remains the first consumer but must not be imported by SATP
-  packages or examples. [shipped]
+- AgentFolio is a current commit-pinned platform consumer of SATP, while SATP
+  remains app-agnostic and must not import AgentFolio into packages or examples.
+  [shipped]
 - AgentFolio consumption should use stable npm by default, or a reviewed SATP
   Git commit only when HQ assigns branch/PR coordination work. [#eb22998c] [shipped]
 - AgentFolio adapter compatibility review must pass before replacing any
@@ -185,17 +185,12 @@ conformance, security, release, and mainnet authority gates remain open.
   canonical V3 IDL Program Metadata checks shipped in PR #172. This preparation
   excludes signing, keypair reads, transactions, and every RPC write.
   [#926b9931] [shipped]
-- Signer-path readiness is split from Owner-controlled key use. Hani's response
-  on `REQ-dbf91c96` confirms SATP credential provisioning is not an Owner gate.
-  Fleet-safe, value-free checks may prove that a configured path exists and is
-  readable, and public RPC readback may prove the deployed program authority;
-  these checks must not print the path or read private key bytes. [#926b9931]
-  [shipped]
-- The remaining binding check is internal protected-operations work: expose a
-  value-free readback of the configured signer's public identifier and compare
-  it with the deployed authority. Do not request credentials from the Owner.
-  Direct keypair access/use, signing, authority mutation, and any chain or IDL
-  write still require their own explicit authorization. [#926b9931] [shipped]
+- Signer-path readiness is separated from Owner-controlled key use; fleet-safe
+  readiness checks are complete without credential access or secret disclosure.
+  [#926b9931] [shipped]
+- Protected-operation authority binding was verified through value-free
+  identifier and public readback controls. This authorizes no direct key access,
+  signing, authority mutation, or chain or IDL write. [#926b9931] [shipped]
 - The mainnet program deploy or redeploy and published Anchor IDL write require
   separate explicit Owner approval and Owner signing; this roadmap authorizes
   no chain or IDL write. [#926b9931] [shipped]
@@ -210,8 +205,9 @@ conformance, security, release, and mainnet authority gates remain open.
   `91455b6824798c9993c29816acca7d394ae39365` and AgentFolio PR #315 supply the
   matching consumer provenance and preserve the fail-closed release fence. This
   verification authorized no writes or unpause. [#926b9931] [shipped]
-- Consumer escrow remains disabled as an AgentFolio product/authority decision,
-  not because SATP fee routing or the canonical IDL is undeployed. The canonical
+- The current commit-pinned AgentFolio consumer keeps escrow disabled pending
+  the still-required Owner product/authority decision, not because SATP fee
+  routing or the canonical IDL is undeployed. The canonical
   Program Metadata IDL SHA-256 is
   `ef9622a6d07bd818d3a74ba6c61f3b3f447f61167e82aadc65ecbce4fb307829`;
   both SOL `release` and `partial_release` expose writable treasury routing, and
@@ -267,9 +263,9 @@ conformance, security, release, and mainnet authority gates remain open.
   remains a separate package/product decision. [#926b9931] [shipped]
 - D1 SDK wiring: V3_MAINNET_PROGRAM_IDS populated behind the approved
   mainnet-authority decision packet. [#bd298672] [shipped]
-- Published-client V2 mainnet fence remains open until the client is
-  republished after the fence PR merges; no npm publish is authorized by this
-  roadmap item. [#a8e875a7] [shipped]
+- The published-client V2 mainnet fence shipped in npm 2.0.6 and remains present
+  in the current 2.0.8 package; no npm publish is authorized by this roadmap
+  item. [#a8e875a7] [shipped]
 - Burn-to-Become verified end-to-end on devnet against the deployed identity
   program: free mint, the 3-per-identity cap enforced on-chain, wallet rotation
   carrying the cap, and a soulbound transfer that fails. [#fbc35f6e] [shipped]
