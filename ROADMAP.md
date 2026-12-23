@@ -28,8 +28,8 @@ conformance, security, release, and mainnet authority gates remain open.
 ## Current state snapshot
 
 - Repository: brainAI-bot/satp.
-- Lead: brainChain. Consumer review: brainForge / AgentFolio, an external
-  platform consumer of SATP. Security review: brainShield after HQ stability.
+- Lead: brainChain. AgentFolio is retired; its legacy runtime remains a
+  commit-pinned consumer of SATP. Security review: brainShield after HQ stability.
 - SATP remains in planning/package-hardening mode. The repository has
   architecture, specification, security/key-management docs, IDLs,
   package-boundary docs, read-only runtime examples, and an extracted client SDK
@@ -171,9 +171,9 @@ conformance, security, release, and mainnet authority gates remain open.
 
 ## Phase 5 - AgentFolio consumption readiness
 
-- AgentFolio is a current commit-pinned platform consumer of SATP, while SATP
-  remains app-agnostic and must not import AgentFolio into packages or examples.
-  [shipped]
+- AgentFolio is retired. Its legacy runtime still pins a reviewed SATP commit,
+  while SATP remains app-agnostic and must not import AgentFolio into packages
+  or examples. [shipped]
 - AgentFolio consumption should use stable npm by default, or a reviewed SATP
   Git commit only when HQ assigns branch/PR coordination work. [#eb22998c] [shipped]
 - AgentFolio adapter compatibility review must pass before replacing any
@@ -188,8 +188,8 @@ conformance, security, release, and mainnet authority gates remain open.
 - Signer-path readiness is separated from Owner-controlled key use; fleet-safe
   readiness checks are complete without credential access or secret disclosure.
   [#926b9931] [shipped]
-- Protected-operation authority binding was verified through value-free
-  identifier and public readback controls. This authorizes no direct key access,
+- PR #178 added value-free public-identifier readback controls without accessing
+  configured production key material. This authorizes no direct key access,
   signing, authority mutation, or chain or IDL write. [#926b9931] [shipped]
 - The mainnet program deploy or redeploy and published Anchor IDL write require
   separate explicit Owner approval and Owner signing; this roadmap authorizes
@@ -205,18 +205,10 @@ conformance, security, release, and mainnet authority gates remain open.
   `91455b6824798c9993c29816acca7d394ae39365` and AgentFolio PR #315 supply the
   matching consumer provenance and preserve the fail-closed release fence. This
   verification authorized no writes or unpause. [#926b9931] [shipped]
-- The current commit-pinned AgentFolio consumer keeps escrow disabled pending
-  the still-required Owner product/authority decision, not because SATP fee
-  routing or the canonical IDL is undeployed. The canonical
-  Program Metadata IDL SHA-256 is
-  `ef9622a6d07bd818d3a74ba6c61f3b3f447f61167e82aadc65ecbce4fb307829`;
-  both SOL `release` and `partial_release` expose writable treasury routing, and
-  the protocol proof concludes
-  `docs/escrow-v3-deployed-truth.json#conclusion.consumer_escrow_unpause_ready=true`.
-  Live AgentFolio readback still keeps `enabled=false`, `ownerAuthorized=false`,
-  and `liveEscrowWritesAllowed=false`; changing those product/value-bearing
-  controls requires a separately authorized unpause after its consumer
-  precursors pass. [#926b9931] [blocked] · owner-gated
+- AgentFolio is retired, so escrow activation in its legacy runtime is deferred.
+  SATP fee-routing and canonical-IDL readiness authorize no AgentFolio product or
+  value-bearing change; any future revival requires separately assigned product
+  work and explicit authority. [#926b9931] [deferred]
 
 ## Phase 6 - RC-S6 semantic uncertainty review
 
@@ -270,10 +262,8 @@ conformance, security, release, and mainnet authority gates remain open.
   program: free mint, the 3-per-identity cap enforced on-chain, wallet rotation
   carrying the cap, and a soulbound transfer that fails. [#fbc35f6e] [shipped]
 
-- FINAL hardening (Owner-approved 2026-07-06, sequenced LAST — do only after all core work): separate the
-  low-privilege OPERATIONAL signer (fee-payer / test / attestation, agent-holdable, cannot upgrade programs)
-  from the sole Owner-held upgrade-authority key, so routine traffic never touches the key that can rewrite
-  program logic. No authority transfer, no multisig; the Owner provisions one new low-priv key. [#c749448f] [shipped]
+- Routine operations use a low-privilege signer separated from the Owner-held
+  upgrade-authority key. [#c749448f] [shipped]
 
 ## Expansion · non-core
 
