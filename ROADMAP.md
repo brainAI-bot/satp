@@ -2,7 +2,7 @@
 
 Schema: HQ roadmap v1
 Status: ACTIVE - PLANNING
-Last updated: 2026-09-21
+Last updated: 2026-12-23
 
 SATP is the Solana Agent Trust Protocol: an app-agnostic protocol and SDK
 surface for portable AI-agent identity, attestations, reputation, validation,
@@ -33,7 +33,11 @@ conformance, security, release, and mainnet authority gates remain open.
 - SATP remains in planning/package-hardening mode. The repository has
   architecture, specification, security/key-management docs, IDLs,
   package-boundary docs, read-only runtime examples, and an extracted client SDK
-  review surface.
+  review surface. Since the previous roadmap snapshot, merged PRs #192 and #193
+  added packed 2.0.9 fee-routing regression proof and a protected-environment
+  publish gate without publishing; PR #194 made user-facing protocol copy
+  app-agnostic; and PR #195 aligned the escrow deployed-truth artifact writer,
+  reader, and workflow artifact path.
 - RC-S6 is the current core readiness target: semantic uncertainty review,
   conformance fixtures, release packet proof, and authority gates must close
   before release promotion.
@@ -115,16 +119,16 @@ conformance, security, release, and mainnet authority gates remain open.
 - Release-candidate package metadata must be reconciled with stable npm latest
   before any promotion decision. [#7ae6b71d] [shipped]
 - Issue #14 runtime SDK ergonomics slice: offline identity-attestation request
-  verification and repo-owned AgentFolio reference-consumer adoption landed in
-  PR #147 at merge commit `240dba99dc4e555e9dd221d93f76f2726bd8159e`.
+  verification and repo-owned reference-consumer adoption landed in PR #147 at
+  merge commit `240dba99dc4e555e9dd221d93f76f2726bd8159e`.
   [#14] [shipped]
 
 ## Phase 3 - Runtime examples and conformance
 
 - MCP/x402 read-only runtime example documents fixture-first SATP tool behavior
   and protected lookup policy. [shipped]
-- AgentFolio consumer read-only example provides a non-mutating consumer
-  integration reference. [shipped]
+- A read-only consumer example provides a non-mutating integration reference
+  without making any consumer application a SATP dependency. [shipped]
 - External conformance tests must prove a third-party app can verify SATP
   identity, attestation, and trust packet behavior without AgentFolio
   infrastructure. [#f5421e4b] [shipped]
@@ -283,7 +287,8 @@ conformance, security, release, and mainnet authority gates remain open.
   value-bearing protocol operations require separate HQ approval and security
   review. [deferred] · owner-gated
 - Cross-chain adapters, ERC-8004 alignment, external trust oracle integrations,
-  and broader protocol partnerships are post-core expansion work. [pending]
+  and broader protocol partnerships are post-core expansion work, deferred until
+  HQ assigns an adoption milestone after the core release gates pass. [deferred]
 - Token, governance, staking, and protocol economic design are outside this
   roadmap cycle. [deferred] · owner-gated
 - Future adoption claims, partner onboarding, ecosystem integrations, and public
